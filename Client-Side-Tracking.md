@@ -15,7 +15,7 @@ Client-side tracking is delivered through the `@takt` Blade directive. Place it 
 </html>
 ```
 
-The directive resolves the shared `SnippetRenderer` and echoes its rendered output. The renderer is configured from `config/takt.php` (`domain`, `endpoint`, `mode`, `outbound`, `files`, `exclude_localhost`).
+The directive resolves the shared `SnippetRenderer` and echoes its rendered output. The renderer is configured from `config/takt.php` (`domain`, `endpoint`, `mode`, `outbound`, `files`, `file_extensions`, `tagged`, `not_found`, `exclude_localhost`, `nonce`).
 
 ## Delivery modes
 
@@ -29,6 +29,11 @@ The directive resolves the shared `SnippetRenderer` and echoes its rendered outp
 
 - **`outbound`** (`TAKT_OUTBOUND`) — when enabled, clicks on outbound links are tracked.
 - **`files`** (`TAKT_FILES`) — when enabled, file download clicks are tracked.
+- **`file_extensions`** (`TAKT_FILE_EXTENSIONS`) — comma-separated extensions to count as downloads (e.g. `pdf,zip,docx`); empty keeps the tracker's default list.
+- **`tagged`** (`TAKT_TAGGED`) — when enabled, elements marked in HTML with `data-takt-event` are tracked.
+- **`not_found`** (`TAKT_NOT_FOUND`) — when enabled, 404 pageviews are tracked.
 - **`exclude_localhost`** (`TAKT_EXCLUDE_LOCALHOST`) — when enabled (default), no events are sent while running on localhost, keeping development traffic out of your stats.
+
+`outbound`, `files`, `tagged` and `not_found` are opt-in autocapture toggles, each adding a token to the single `data-auto` attribute the bundled `takt.auto.js` reads.
 
 See [[Configuration]] for all keys, and [[Server-Side-Events]] for tracking from PHP.
