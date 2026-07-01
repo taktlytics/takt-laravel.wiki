@@ -22,6 +22,8 @@ return [
     // Comma-separated env, e.g. "pdf,zip,docx"; empty keeps the tracker's default list.
     'file_extensions' => array_filter(array_map('trim', explode(',', (string) env('TAKT_FILE_EXTENSIONS', '')))),
     'exclude_localhost' => env('TAKT_EXCLUDE_LOCALHOST', true),
+    // Comma-separated path prefixes never tracked, e.g. "/app,/account"; requires 'mode' => 'sdk'.
+    'exclude' => array_filter(array_map('trim', explode(',', (string) env('TAKT_EXCLUDE', '')))),
     'nonce' => env('TAKT_NONCE'),
 ];
 ```
@@ -41,6 +43,7 @@ return [
 | `tagged`           | `TAKT_TAGGED`            | `false`                    | Track elements tagged in HTML with `data-takt-event` (the `tagged` token).                   |
 | `not_found`        | `TAKT_NOT_FOUND`         | `false`                    | Track 404 pageviews (the `404` token).                                                       |
 | `exclude_localhost`| `TAKT_EXCLUDE_LOCALHOST` | `true`                     | Skip tracking when running on localhost.                                                     |
+| `exclude`          | `TAKT_EXCLUDE`           | `''`                       | Comma-separated path prefixes never tracked (segment-bounded), e.g. `/app,/account`. **Requires `mode: sdk`** — core-php throws in other modes rather than silently dropping the paths. |
 | `nonce`            | `TAKT_NONCE`             | `null`                     | CSP nonce for the inline `<script>`. Request-scoped — see notes below.                       |
 
 ## Notes
