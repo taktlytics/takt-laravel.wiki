@@ -24,6 +24,13 @@ The directive resolves the shared `SnippetRenderer` and echoes its rendered outp
 - **`inline`** (default) — the tracking script is embedded directly in the rendered HTML. Zero extra network requests, nothing to host.
 - **`cdn`** — renders a `<script>` referencing the script from the Takt CDN.
 - **`asset`** — renders a `<script>` referencing a self-hosted copy served from your own application.
+- **`sdk`** — loads the full SDK as an ES module and boots it with `init()`. It is the only mode that can express the `exclude` and `scrub_url` options, which have no data-attribute equivalent — the `SnippetRenderer` throws if either is set in another mode.
+
+```env
+TAKT_MODE=sdk
+TAKT_SCRUB_URL="(u) => u.split('#')[0]"
+TAKT_EXCLUDE=/app,/account
+```
 
 ## Options
 
@@ -35,5 +42,17 @@ The directive resolves the shared `SnippetRenderer` and echoes its rendered outp
 - **`exclude_localhost`** (`TAKT_EXCLUDE_LOCALHOST`) — when enabled (default), no events are sent while running on localhost, keeping development traffic out of your stats.
 
 `outbound`, `files`, `tagged` and `not_found` are opt-in autocapture toggles, each adding a token to the single `data-auto` attribute the bundled `takt.auto.js` reads.
+
+## Advanced options
+
+Leave these unset to keep the tracker defaults — only a non-default value is rendered:
+
+- **`sample_rate`** (`TAKT_SAMPLE_RATE`) — send only a fraction (0–1) of hits, e.g. `0.5` keeps ~50%.
+- **`track_query`** (`TAKT_TRACK_QUERY`) — keep the raw query string + hash in tracked URLs (default strips them).
+- **`query_params`** (`TAKT_QUERY_PARAMS`) — comma-separated allowlist of query params to keep when `track_query` is off (e.g. `utm_source,utm_medium`).
+- **`respect_dnt`** (`TAKT_RESPECT_DNT`) — set to `false` to stop honoring the browser Do-Not-Track header.
+- **`enabled`** (`TAKT_ENABLED`) — kill-switch: set to `false` to disable tracking entirely.
+- **`exclude`** (`TAKT_EXCLUDE`) — comma-separated path prefixes never tracked (segment-bounded), e.g. `/app,/account`. **Requires `mode: sdk`.**
+- **`scrub_url`** (`TAKT_SCRUB_URL`) — raw JS function rewriting URLs before they are sent, e.g. `(u) => u.split('#')[0]`. **Requires `mode: sdk`** and is dev-controlled only — injected verbatim into the page; never build it from user input.
 
 See [[Configuration]] for all keys, and [[Server-Side-Events]] for tracking from PHP.
