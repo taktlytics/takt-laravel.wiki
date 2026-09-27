@@ -39,7 +39,7 @@ This writes `config/takt.php`.
 | `TAKT_FILES`             | `false`                  |
 | `TAKT_EXCLUDE_LOCALHOST` | `true`                   |
 
-This is only the common subset. See [[Configuration]] for the full list — including the autocapture toggles (`TAKT_TAGGED`, `TAKT_NOT_FOUND`, `TAKT_FILE_EXTENSIONS`) and the advanced options (`TAKT_SAMPLE_RATE`, `TAKT_TRACK_QUERY`, `TAKT_QUERY_PARAMS`, `TAKT_EXCLUDE`, `TAKT_RESPECT_DNT`, `TAKT_ENABLED`, `TAKT_SCRUB_URL`).
+This is only the common subset. See [[Configuration]] for the full list, including the autocapture toggles (`TAKT_TAGGED`, `TAKT_NOT_FOUND`, `TAKT_FILE_EXTENSIONS`), the advanced options (`TAKT_SAMPLE_RATE`, `TAKT_TRACK_QUERY`, `TAKT_QUERY_PARAMS`, `TAKT_EXCLUDE`, `TAKT_RESPECT_DNT`, `TAKT_ENABLED`, `TAKT_SCRUB_URL`) and route redaction (`TAKT_REDACT_ROUTES`, `TAKT_ROUTE_TEMPLATES`).
 
 Example `.env`:
 

@@ -50,6 +50,8 @@ return [
     // "(u) => u.split('#')[0]". Requires 'mode' => 'sdk' and is DEV-CONTROLLED
     // ONLY — it is injected verbatim into the page; never build it from user input.
     'scrub_url' => env('TAKT_SCRUB_URL'),
+    'redact_routes' => array_filter(array_map('trim', explode(',', (string) env('TAKT_REDACT_ROUTES', '')))),
+    'route_templates' => (bool) env('TAKT_ROUTE_TEMPLATES', false),
 ];
 ```
 
@@ -83,6 +85,8 @@ Leave these unset (`null` / empty) to keep the tracker defaults — only a non-d
 | `respect_dnt`  | `TAKT_RESPECT_DNT`    | `null`  | Set to `false` to stop honoring the browser Do-Not-Track header.                              |
 | `enabled`      | `TAKT_ENABLED`        | `null`  | Kill-switch: set to `false` to disable tracking entirely.                                     |
 | `scrub_url`    | `TAKT_SCRUB_URL`      | `null`  | Raw JS function to rewrite URLs before sending, e.g. `(u) => u.split('#')[0]`. **Requires `mode: sdk`** and is dev-controlled only — injected verbatim into the page; never build it from user input. |
+| `redact_routes` | `TAKT_REDACT_ROUTES` | `''` | Comma-separated sensitive routes sent as their pattern instead of the real path, e.g. `/verify/{token},/reset/{code}`. Snippet **requires `mode: sdk`**. See [[Client-Side-Tracking#route-redaction]]. |
+| `route_templates` | `TAKT_ROUTE_TEMPLATES` | `false` | Send every page as its Laravel route template (`/users/{id}`), in the snippet and in the `Takt` facade. Snippet **requires `mode: sdk`**. |
 
 ## Notes
 
@@ -90,5 +94,6 @@ Leave these unset (`null` / empty) to keep the tracker defaults — only a non-d
 - `outbound`, `files`, `tagged` and `not_found` are opt-in autocapture toggles — each adds a token to the single `data-auto` attribute the bundled `takt.auto.js` reads; `file_extensions` narrows which downloads count.
 - `exclude` and `scrub_url` live only in the full SDK, so they are expressible only in `mode: sdk`. The `SnippetRenderer` fails fast (throws) in the other modes rather than silently dropping them.
 - `endpoint`, `domain` and `api_key` feed the server-side `Takt` facade.
+- `redact_routes` and `route_templates` feed both: the snippet (where they require `mode: sdk`, the `SnippetRenderer` throws otherwise) and the `Takt` facade.
 - `api_key` must be an **ingest-scoped** key bound to the configured `domain`.
 - `nonce` is request-scoped. Set a static value here only if your CSP uses one; otherwise rebind the `SnippetRenderer` per request with a fresh nonce.
