@@ -2,7 +2,7 @@
 
 Laravel integration for [Takt](https://github.com/vskstudio) — privacy-friendly analytics. Drop one `@takt` Blade directive in your layout for client-side tracking, and use the `Takt` facade to send server-side events from your application code.
 
-Built on the framework-agnostic core, [`vskstudio/takt-core-php`](https://github.com/vskstudio/takt-core-php).
+Built on the framework-agnostic core, [`vskstudio/takt-core-php`](https://github.com/taktlytics/takt-core-php).
 
 ## Install
 
